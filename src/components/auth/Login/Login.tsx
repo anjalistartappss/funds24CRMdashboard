@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ComponentType } from 'react'
 import * as Icons from 'lucide-react'
 import loginSchema from '../../../../seed/login.json'
 
@@ -9,7 +9,17 @@ export default function Login() {
   const [isSuccess, setIsSuccess] = useState(false)
   const [showPassword, setShowPassword] = useState(false)
 
-  // Validation checking for missing inputs
+  const getIconComponent = (iconName?: string): ComponentType<any> | null => {
+    if (!iconName) return null
+    return (Icons as unknown as Record<string, ComponentType<any>>)[iconName] || null
+  }
+
+  const PageIcon = getIconComponent(loginSchema.page.icon)
+  const SuccessIcon = getIconComponent(loginSchema.icons?.success)
+  const SubmitIcon = getIconComponent(loginSchema.cta.icon || loginSchema.icons?.submit)
+  const FloatingActionIcon = getIconComponent(loginSchema.icons?.floatingAction)
+  const ErrorIcon = getIconComponent(loginSchema.icons?.error)
+
   const validateField = (field: typeof loginSchema.fields[0], value: string): string => {
     if (!value || value.trim() === '') {
       return `${field.label} is required`
@@ -85,7 +95,7 @@ export default function Login() {
             {isSuccess ? (
               <div className="w-full flex flex-col items-center justify-center py-10 text-center animate-fade-in">
                 <div className="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mb-6 shadow-md">
-                  <Icons.Check className="w-8 h-8 text-emerald-600" />
+                  {SuccessIcon ? <SuccessIcon className="w-8 h-8 text-emerald-600" /> : <Icons.Check className="w-8 h-8 text-emerald-600" />}
                 </div>
                 <h2 className="text-2xl font-bold text-slate-800 mb-2">Login Successful</h2>
                 <p className="text-sm text-slate-500 mb-6">
@@ -102,7 +112,7 @@ export default function Login() {
               <div className="w-full flex flex-col items-center">
                 {/* Top Rounded Login Badge */}
                 <div className="w-16 h-16 bg-[#5f6e85] rounded-full flex items-center justify-center mb-4 text-white shadow-md shadow-slate-350">
-                  <Icons.LogIn className="w-7 h-7" />
+                  {PageIcon ? <PageIcon className="w-7 h-7" /> : <Icons.LogIn className="w-7 h-7" />}
                 </div>
 
                 {/* Header Title & Subtitle */}
@@ -116,15 +126,17 @@ export default function Login() {
                 {/* Login Form */}
                 <form onSubmit={handleSubmit} className="w-full space-y-5">
                   {loginSchema.fields.map((field) => {
-                    // Map common name types to Lucide icons for premium aesthetics
                     const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
                       username: Icons.User,
                       password: Icons.Lock,
                       email: Icons.Mail,
                     }
-                    const LucideIcon = iconMap[field.name] || null
+                    const FieldIcon = getIconComponent(field.icon) || iconMap[field.name] || null
                     const hasError = !!errors[field.name]
                     const isPasswordType = field.type === 'password'
+                    const PasswordToggleIcon = getIconComponent(
+                      showPassword ? loginSchema.icons?.passwordShow : loginSchema.icons?.passwordHide
+                    )
 
                     return (
                       <div key={field.name} className="flex flex-col">
@@ -135,9 +147,9 @@ export default function Login() {
                           {field.label}
                         </label>
                         <div className="relative">
-                          {LucideIcon && (
+                          {FieldIcon && (
                             <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                              <LucideIcon className="w-4 h-4 transition-colors duration-200" />
+                              <FieldIcon className="w-4 h-4 transition-colors duration-200" />
                             </div>
                           )}
                           <input
@@ -161,7 +173,9 @@ export default function Login() {
                               onClick={() => setShowPassword(!showPassword)}
                               className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 cursor-pointer"
                             >
-                              {showPassword ? (
+                              {PasswordToggleIcon ? (
+                                <PasswordToggleIcon className="w-4 h-4" />
+                              ) : showPassword ? (
                                 <Icons.EyeOff className="w-4 h-4" />
                               ) : (
                                 <Icons.Eye className="w-4 h-4" />
@@ -171,7 +185,11 @@ export default function Login() {
                         </div>
                         {hasError && (
                           <span className="text-rose-500 text-xs mt-1.5 font-medium flex items-center gap-1">
-                            <Icons.AlertCircle className="w-3.5 h-3.5 inline" />
+                            {ErrorIcon ? (
+                              <ErrorIcon className="w-3.5 h-3.5 inline" />
+                            ) : (
+                              <Icons.AlertCircle className="w-3.5 h-3.5 inline" />
+                            )}
                             {errors[field.name]}
                           </span>
                         )}
@@ -220,7 +238,7 @@ export default function Login() {
                       </>
                     ) : (
                       <>
-                        <Icons.LogIn className="w-4 h-4" />
+                        {SubmitIcon ? <SubmitIcon className="w-4 h-4" /> : <Icons.LogIn className="w-4 h-4" />}
                         <span>{loginSchema.cta.text}</span>
                       </>
                     )}
@@ -240,12 +258,12 @@ export default function Login() {
       </div>
 
       {/* Floating Calculator Button */}
-      <button
+      {/* <button
         onClick={() => alert('Launching Calculator widget...')}
         className="fixed bottom-6 right-6 w-12 h-12 bg-[#2ba3b6] hover:bg-[#238a9a] text-white rounded-full flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-all duration-200 z-50"
       >
-        <Icons.Calculator className="w-5 h-5" />
-      </button>
+        {FloatingActionIcon ? <FloatingActionIcon className="w-5 h-5" /> : <Icons.Calculator className="w-5 h-5" />}
+      </button> */}
     </div>
   )
 }

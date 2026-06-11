@@ -1,7 +1,8 @@
 {
   "page": {
     "title": "Welcome Back",
-    "subtitle": "Sign in to your office account"
+    "subtitle": "Sign in to your office account",
+    "icon": "LogIn"
   },
   "fields": [
     {
@@ -9,14 +10,16 @@
       "type": "text",
       "name": "username",
       "placeholder": "Enter your username",
-      "isEnabled": true
+      "isEnabled": true,
+      "icon": "User"
     },
     {
       "label": "Password",
       "type": "password",
       "name": "password",
       "placeholder": "Enter your password",
-      "isEnabled": true
+      "isEnabled": true,
+      "icon": "Lock"
     }
   ],
   "options": {
@@ -37,9 +40,18 @@
     "text": "Sign In",
     "action": "submit",
     "variant": "primary",
-    "isEnabled": true
+    "isEnabled": true,
+    "icon": "LogIn"
   },
   "footer": {
     "text": "© 2025 Funds24.in. All rights reserved."
+  },
+  "icons": {
+    "success": "Check",
+    "error": "AlertCircle",
+    "passwordHide": "Eye",
+    "passwordShow": "EyeOff",
+    "submit": "LogIn",
+    "floatingAction": "Calculator"
   }
 }
