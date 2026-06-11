@@ -1,0 +1,45 @@
+{
+  "page": {
+    "title": "Welcome Back",
+    "subtitle": "Sign in to your office account"
+  },
+  "fields": [
+    {
+      "label": "Username",
+      "type": "text",
+      "name": "username",
+      "placeholder": "Enter your username",
+      "isEnabled": true
+    },
+    {
+      "label": "Password",
+      "type": "password",
+      "name": "password",
+      "placeholder": "Enter your password",
+      "isEnabled": true
+    }
+  ],
+  "options": {
+    "rememberMe": {
+      "label": "Remember me",
+      "type": "checkbox",
+      "name": "rememberMe",
+      "isEnabled": true
+    },
+    "forgotPassword": {
+      "text": "Forgot password?",
+      "href": "/forgot-password",
+      "isEnabled": true
+    }
+  },
+  "cta": {
+    "type": "button",
+    "text": "Sign In",
+    "action": "submit",
+    "variant": "primary",
+    "isEnabled": true
+  },
+  "footer": {
+    "text": "© 2025 Funds24.in. All rights reserved."
+  }
+}
